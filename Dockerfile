@@ -21,7 +21,7 @@ COPY . .
 ENV PYMSSQL_BUILD_WITH_BUNDLED_FREETDS=1
 RUN virtualenv /opt/venv && \
     . /opt/venv/bin/activate && \
-    pip install ."[bigquery,mssql,mysql,postgresql]"
+    pip install ."[bigquery,mssql,mysql,postgresql]" gunicorn==23.0.0
 
 FROM python:3.7-slim
 
@@ -37,7 +37,9 @@ RUN apt-get update && \
 COPY --from=build-image /opt/venv /opt/venv
 
 ENV IP_ADDRESS=0.0.0.0 \
+    BOILERPLATE_ENV=prod \
+    DEBUG=false \
     PATH="/opt/venv/bin:$PATH" \
     VIRTUAL_ENV="/opt/venv"
 EXPOSE 5000
-CMD ["metrex"]
+CMD ["gunicorn", "--config", "python:metREx.gunicorn_conf", "metREx.wsgi:app"]
