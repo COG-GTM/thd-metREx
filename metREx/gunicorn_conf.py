@@ -11,7 +11,7 @@ bind = ['[{}]:{}'.format(host, port) if ':' in host else '{}:{}'.format(host, po
 
 # A single worker keeps one in-process scheduler and one job metric store
 workers = 1
-threads = int(os.getenv('THREADS', '8'))
+threads = int(os.getenv('THREADS') or 8)
 
 # Startup loads jobs from external sources before the worker can heartbeat
-timeout = int(os.getenv('GUNICORN_TIMEOUT', '120'))
+timeout = int(os.getenv('GUNICORN_TIMEOUT') or 120)
