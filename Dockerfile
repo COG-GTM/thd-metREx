@@ -42,4 +42,4 @@ ENV IP_ADDRESS=0.0.0.0 \
     PATH="/opt/venv/bin:$PATH" \
     VIRTUAL_ENV="/opt/venv"
 EXPOSE 5000
-CMD ["sh", "-c", "exec gunicorn --bind \"${IP_ADDRESS}:${PORT:-5000}\" --workers 1 --threads ${THREADS:-8} metREx.wsgi:app"]
+CMD ["gunicorn", "--config", "python:metREx.gunicorn_conf", "metREx.wsgi:app"]
