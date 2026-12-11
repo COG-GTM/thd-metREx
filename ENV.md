@@ -6,7 +6,7 @@ The following ENV variables can be used to configure various application behavio
 - **IP_ADDRESS**: (Default: `127.0.0.1`) The internal IP address of the running app instance.
 - **PORT**: (Default: `5000`) The port on which the application listens for requests.
 - **THREADS**: (Default: `8`) The number of request threads in the Docker image's Gunicorn worker.
-- **GUNICORN_TIMEOUT**: (Default: `120`) Seconds the Docker image's Gunicorn worker may stay silent (including during startup) before it is restarted.
+- **GUNICORN_TIMEOUT**: (Default: `120`) Seconds the Docker image's Gunicorn worker may stay unresponsive while handling requests before it is restarted.
 - **LD_LIBRARY_PATH**: (Linux) A colon-separated list of the directories containing required database client libraries. Required for some SQLAlchemy drivers.
 - **DYLD_LIBRARY_PATH**: (macOS) A colon-separated list of the directories containing required database client libraries. Required for some SQLAlchemy drivers.
 - **GOOGLE_APPLICATION_CREDENTIALS**: The full path to the Google service account credentials JSON file to use as the default for BigQuery connections.
