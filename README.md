@@ -584,7 +584,7 @@ Execute the following command:
 $ metrex
 ```
 
-The `metrex` command starts the Flask development server and is intended for local use. Debug mode (the Werkzeug interactive debugger) is off by default; enable it locally with `BOILERPLATE_ENV=dev` and `DEBUG=true`. The Docker image serves the app with [Gunicorn](https://gunicorn.org/) using the `prod` profile instead.
+The `metrex` command starts the Flask development server and is intended for local use. Debug mode (the Werkzeug interactive debugger) is off by default; enable it locally by setting `BOILERPLATE_ENV=dev` and `DEBUG=true` in your environment or `metREx/.env`. The Docker image serves the app with [Gunicorn](https://gunicorn.org/) using the `prod` profile instead.
 
 ## Running in Docker
 

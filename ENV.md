@@ -5,6 +5,8 @@ The following ENV variables can be used to configure various application behavio
 - **DEBUG**: (Default: `false`) Whether debug mode (Werkzeug interactive debugger) is enabled. Set `true` only for local development; it is always disabled when **BOILERPLATE_ENV** is `prod`.
 - **IP_ADDRESS**: (Default: `127.0.0.1`) The internal IP address of the running app instance.
 - **PORT**: (Default: `5000`) The port on which the application listens for requests.
+- **THREADS**: (Default: `8`) The number of request threads in the Docker image's Gunicorn worker.
+- **GUNICORN_TIMEOUT**: (Default: `120`) Seconds the Docker image's Gunicorn worker may stay silent (including during startup) before it is restarted.
 - **LD_LIBRARY_PATH**: (Linux) A colon-separated list of the directories containing required database client libraries. Required for some SQLAlchemy drivers.
 - **DYLD_LIBRARY_PATH**: (macOS) A colon-separated list of the directories containing required database client libraries. Required for some SQLAlchemy drivers.
 - **GOOGLE_APPLICATION_CREDENTIALS**: The full path to the Google service account credentials JSON file to use as the default for BigQuery connections.
@@ -14,7 +16,7 @@ The following ENV variables can be used to configure various application behavio
 - **API_PREFIX**: (Default: `METREX_API_`) The prefix required for services containing API connection details.
 - **DB_PREFIX**: (Default: `METREX_DB_`) The prefix required for services containing database connection details.
 - **JOB_PREFIX**: (Default: `METREX_JOB_`) The prefix required for services containing metric exporter job details (not applicable to jobs defined in a GitHub repository).
-- **ERROR_INCLUDE_MESSAGE**: (Default: `true`) Whether to include detailed error messages in API responses. A generic "Internal Server Error" message will be returned on failure when `false`.
+- **ERROR_INCLUDE_MESSAGE**: (Default: `false` if **BOILERPLATE_ENV** is `prod`, or `true` otherwise) Whether to include detailed error messages in API responses. A generic "Internal Server Error" message will be returned on failure when `false`.
 - **LIMIT_JOB_EXECUTION_TIME**: (Default: `false`) Whether to require each job to complete execution within its defined interval. If `true`, any job which does not finish before its next scheduled runtime will be terminated to prevent the next run from being skipped.*
 - **SUSPEND_JOB_ON_FAILURE**: (Default: `false`) Whether to suspend metric exporter jobs immediately on failure. Suspended jobs may be resumed manually via the Scheduler API or by restarting the application.
 - **JOB_INITIAL_DELAY_SECONDS**: (Default: `15`) The number of seconds to wait before running each job for the first time. Can be adjusted to allow time for resources to initialize on startup or to avoid conflicts.
